@@ -102,7 +102,7 @@ viewer_ui <- function(id) {
           div(class = "mb-4"),
           downloadButton(
             ns("download_db"),
-            if (is_mcdr) "View database" else "Download database"
+            "Download database"
           ),
           div(class = "mb-4"),
           downloadButton(ns("download_tag_cat"), "Download tag categories"),
