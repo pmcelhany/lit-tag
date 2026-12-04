@@ -31,16 +31,16 @@ app_server <- function(input, output, session) {
     )
   }
 
-  # Note: `session$onFlushed` still runs too early sometimes, and using
-  # a shinyjs delay or just observing the UI element provides a more reliable
-  # way to ensure the modal shows up without flashing. Since we don't have shinyjs,
-  # we can use a standard `observeEvent` pattern combined with a short `invalidateLater` delay
-  # to make absolutely sure the UI has finished resetting before we trigger the modal.
+  # Instead of using an arbitrary delay or racing `renderUI`, the cleanest way
+  # in Shiny to show a modal that persists after a full UI render is to wait
+  # for the `renderUI` to finish and flush, then send the modal.
+  # To avoid racing with the initial app load, we can observe the input
+  # of the rendered UI, or use a slightly longer delay if it's very slow.
 
   observe({
     req(is_mcdr)
     req(!has_shown_modal())
-    invalidateLater(500) # give UI half a second to finish rendering
+    invalidateLater(1500) # give UI 1.5 seconds to finish rendering and replacing DOM
     isolate({
       if (!has_shown_modal()) {
         showModal(
