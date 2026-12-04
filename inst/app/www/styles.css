@@ -13,8 +13,8 @@
 /* file download buttons */
 .btn.btn-default.shiny-download-link {
       color: white;
-      background-color: #FF7F50;
-      border-color: #FF7F50;
+      background-color: #ceb982 !important;
+      border-color: #ceb982 !important;
     }
 
 
@@ -30,7 +30,7 @@
 
 /* card header color */
  .card-header  {
-  background-color: #6A5ACD !important; /* Example: Slate Blue */
+  background-color: #26749b !important; /* Example: Slate Blue */
   color: white !important;
 }
 .card-header * {
@@ -39,15 +39,15 @@
 
 /* accordion header color to match card headers */
 .accordion-header {
-  background-color: #6A5ACD !important;
+  background-color: #26749b !important;
 }
 .accordion-button,
 .accordion-button.collapsed {
-  background-color: #6A5ACD !important;
+  background-color: #26749b !important;
   color: white !important;
 }
 .accordion-button:not(.collapsed) {
-  background-color: #6A5ACD !important;
+  background-color: #26749b !important;
   color: white !important;
   box-shadow: inset 0 calc(-1 * var(--bs-accordion-border-width)) 0 var(--bs-accordion-border-color);
 }
@@ -76,12 +76,12 @@
     }
     /* Active tab */
     .navbar .nav-link.active {
-      color: #FF0000 !important;  /* orange */
+      color: #26749b !important;  /* orange */
       font-weight: bold;
     }
  /* text input label colors */
     .form-group label.control-label {
-      color: #00008B; /* Change to your desired color */
+      color: #26749b !important; /* Change to your desired color */
       /*background-color: #F0F8FF;*/
     }
 
@@ -129,4 +129,12 @@
   .gutter:hover::after, .gutter.dragging::after {
     color: white;
   }
+}
+
+/* Search database page buttons */
+[id$="clear_all_criteria"],
+[id$="select_papers"] {
+  background-color: #76c4ca !important;
+  border-color: #76c4ca !important;
+  color: white !important;
 }

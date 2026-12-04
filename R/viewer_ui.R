@@ -35,31 +35,16 @@ viewer_ui <- function(id) {
         rel = "stylesheet",
         type = "text/css",
         href = "www/styles.css?v=2"
-      ),
-      if (is_mcdr) {
-        tags$link(
-          rel = "stylesheet",
-          type = "text/css",
-          href = "www/mcdr-styles.css?v=2"
-        )
-      }
+      )
     ),
 
     ## App title --------------------------------
     title = div(
       id = if (is_custom) ns("title_container") else NULL,
       style = if (is_custom) {
-        if (is_mcdr) {
-          "color: #0c2544; display: flex; align-items: center; visibility: hidden;"
-        } else {
-          "color: brown; display: flex; align-items: center; visibility: hidden;"
-        }
+        "color: #0c2544; display: flex; align-items: center; visibility: hidden;"
       } else {
-        if (is_mcdr) {
-          "color: #0c2544; display: flex; align-items: center;"
-        } else {
-          "color: brown; display: flex; align-items: center;"
-        }
+        "color: #0c2544; display: flex; align-items: center;"
       },
       img(
         id = if (is_custom) ns("app_icon") else NULL,
