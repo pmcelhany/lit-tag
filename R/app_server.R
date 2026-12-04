@@ -41,12 +41,12 @@ app_server <- function(input, output, session) {
   observeEvent(
     input$lit_tag_module,
     {
-      if (is_mcdr && !has_shown_modal()) {
+      if (is_mcdr && !isolate(has_shown_modal())) {
         # The UI is already built for module selection, but wait a moment
         # for any subsequent renderUIs to finish
         session$onFlushed(
           function() {
-            if (!has_shown_modal()) {
+            if (!isolate(has_shown_modal())) {
               showModal(
                 modalDialog(
                   tags$iframe(
@@ -83,7 +83,7 @@ app_server <- function(input, output, session) {
     observeEvent(
       input$viewer_instance,
       {
-        if (is_mcdr && !has_shown_modal()) {
+        if (is_mcdr && !isolate(has_shown_modal())) {
           session$onFlushed(
             function() {
               showModal(
