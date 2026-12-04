@@ -2,6 +2,6 @@
 format: html
 ---
 
-![](../app/www/mcdr_x_fisheries_1.jpg){fig-align="center" width="250px"}
+![](mcdr_x_fisheries_1.jpg){fig-align="center" width="250px"}
 
-The mCDRxFisheries Literature Database was developed as part of an International Council for Exploration of the Seas (ICES) workshop focused on the potential impact of mCDR on fisheries and aquaculture species and management. For more information about the ICES Working Group on mCDR Interactions with Ecosystems, Fisheries and Aquaculture, please visit https://pml.ac.uk/science/mcdrfish/. You can find a preprint of the manuscript describing this literature database at https://doi.org/10.70212/cdrxiv.2026519.v1
+The mCDRxFisheries Literature Database was developed as part of an International Council for Exploration of the Seas (ICES) workshop focused on the potential impact of mCDR on fisheries and aquaculture species and management. For more information on the workshop visit the [ICES Working Group on mCDR Interactions with Ecosystems, Fisheries and Aquaculture](https://pml.ac.uk/science/mcdrfish/). For more information on the literature database, please see the [project description manuscript preprint](https://doi.org/10.70212/cdrxiv.2026519.v1).

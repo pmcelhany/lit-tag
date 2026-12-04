@@ -42,32 +42,30 @@ app_server <- function(input, output, session) {
     input$lit_tag_module,
     {
       if (is_mcdr && !isolate(has_shown_modal())) {
+        has_shown_modal(TRUE) # Set immediately so other observers don't trigger
         # The UI is already built for module selection, but wait a moment
         # for any subsequent renderUIs to finish
         session$onFlushed(
           function() {
-            if (!isolate(has_shown_modal())) {
-              showModal(
-                modalDialog(
-                  tags$iframe(
-                    style = "height: 400px; width: 100%; border: none;",
-                    src = "www/mcdr_pop_up.html"
-                  ),
-                  size = "m",
-                  easyClose = FALSE,
-                  footer = tagList(
-                    tags$button(
-                      type = "button",
-                      class = "btn btn-default btn-secondary",
-                      "data-dismiss" = "modal",
-                      "data-bs-dismiss" = "modal",
-                      "Close"
-                    )
+            showModal(
+              modalDialog(
+                tags$iframe(
+                  style = "height: 400px; width: 100%; border: none;",
+                  src = "www/mcdr_pop_up.html"
+                ),
+                size = "m",
+                easyClose = FALSE,
+                footer = tagList(
+                  tags$button(
+                    type = "button",
+                    class = "btn btn-default btn-secondary",
+                    "data-dismiss" = "modal",
+                    "data-bs-dismiss" = "modal",
+                    "Close"
                   )
                 )
               )
-              has_shown_modal(TRUE)
-            }
+            )
           },
           once = TRUE
         )
@@ -84,6 +82,7 @@ app_server <- function(input, output, session) {
       input$viewer_instance,
       {
         if (is_mcdr && !isolate(has_shown_modal())) {
+          has_shown_modal(TRUE) # Set immediately so other observers don't trigger
           session$onFlushed(
             function() {
               showModal(
@@ -105,7 +104,6 @@ app_server <- function(input, output, session) {
                   )
                 )
               )
-              has_shown_modal(TRUE)
             },
             once = TRUE
           )
