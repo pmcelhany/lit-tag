@@ -1,6 +1,16 @@
 # R/viewer_server_tab_06_help.R
 
 viewer_server_tab_06_help <- function() {
+  output$download_viewer_guide_pdf <- downloadHandler(
+    filename = function() {
+      "lit_tag_viewer_guide.pdf"
+    },
+    content = function(file) {
+      file.copy(app_sys("app/www/lit_tag_viewer_guide.pdf"), file)
+    },
+    contentType = "application/pdf"
+  )
+
   output$download_ris <- downloadHandler(
     filename = function() {
       paste("fisheries_mcdr_Zotero_2025_10_29", "ris", sep = ".")

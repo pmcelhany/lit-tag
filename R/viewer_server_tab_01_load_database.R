@@ -93,6 +93,14 @@ viewer_server_tab_01_load_database <- function() {
           make_clean_names()
       }
 
+      # vector of text box tag variables
+      values$text_box_tags <- NULL
+      if ("text_box" %in% values$d_category_meta$select_type) {
+        values$text_box_tags <- values$d_category_meta %>%
+          filter(select_type == "text_box") %>%
+          rownames()
+      }
+
       #vector of tag variables
       if (values$has_notes) {
         values$tag_variables <- c(

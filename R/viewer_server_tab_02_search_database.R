@@ -208,11 +208,33 @@ viewer_server_tab_02_search_database <- function() {
       for (i in 1:nrow(d_criteria_paper_tag)) {
         choices <- NA
         if (!is.na(d_criteria_paper_tag$value[i])) {
-          choices <- paste0(
-            "(^|;)\\s*\\Q",
-            str_trim(str_split_1(d_criteria_paper_tag$value[i], ";")),
-            "\\E\\s*(;|$)"
-          )
+          text_fields <- c("author", "title", "abstract_note")
+          if (isTRUE(values$has_notes)) {
+            text_fields <- c(text_fields, values$notes_variables)
+          }
+          if (!is.null(values$text_box_tags)) {
+            text_fields <- c(text_fields, values$text_box_tags)
+          }
+
+          if (d_criteria_paper_tag$field[i] %in% text_fields) {
+            choices <- regex(
+              paste0(
+                "\\Q",
+                str_trim(str_split_1(d_criteria_paper_tag$value[i], ";")),
+                "\\E"
+              ),
+              ignore_case = TRUE
+            )
+          } else {
+            choices <- regex(
+              paste0(
+                "(^|;)\\s*\\Q",
+                str_trim(str_split_1(d_criteria_paper_tag$value[i], ";")),
+                "\\E\\s*(;|$)"
+              ),
+              ignore_case = TRUE
+            )
+          }
         }
 
         d_filtered$meet_criteria <- NA

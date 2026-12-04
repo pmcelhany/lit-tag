@@ -14,6 +14,8 @@ viewer_ui <- function(id) {
   ns <- NS(id)
 
   golem_opts <- golem::get_golem_options()
+  is_custom <- !is.null(golem_opts$app_title) && !is.null(golem_opts$app_icon)
+
   app_title <- if (!is.null(golem_opts$app_title)) {
     golem_opts$app_title
   } else {
@@ -36,13 +38,48 @@ viewer_ui <- function(id) {
 
     ## App title --------------------------------
     title = div(
+      id = if (is_custom) ns("title_container") else NULL,
+      style = if (is_custom) {
+        "color: brown; display: flex; align-items: center; visibility: hidden;"
+      } else {
+        "color: brown; display: flex; align-items: center;"
+      },
       img(
+        id = if (is_custom) ns("app_icon") else NULL,
         src = app_icon,
-        style = "max-height: 8vh; min-height: 50px; object-fit: contain;"
+        style = if (is_custom) {
+          "object-fit: contain; height: 50px;"
+        } else {
+          "max-height: 8vh; min-height: 50px; object-fit: contain;"
+        }
       ),
-      h1(app_title),
-      HTML("&nbsp; &nbsp;"),
-      style = "color: brown; display: flex; align-items: center;"
+      h1(
+        id = if (is_custom) ns("app_title") else NULL,
+        app_title,
+        style = if (is_custom) "margin: 0; padding-left: 10px;" else NULL
+      ),
+      if (is_custom) {
+        tags$script(HTML(sprintf(
+          "
+          setTimeout(function() {
+            var title = document.getElementById('%s');
+            var icon = document.getElementById('%s');
+            var container = document.getElementById('%s');
+            if (title && icon && container) {
+              var ro = new ResizeObserver(function(entries) {
+                icon.style.height = entries[0].target.offsetHeight + 'px';
+                container.style.visibility = 'visible';
+              });
+              ro.observe(title);
+            }
+          }, 10);
+        ",
+          ns("app_title"),
+          ns("app_icon"),
+          ns("title_container")
+        )))
+      },
+      HTML("&nbsp; &nbsp;")
     ),
 
     ## Load database panel -------------------------
@@ -349,9 +386,16 @@ viewer_ui <- function(id) {
       navset_pill(
         nav_panel(
           "lit-tag-viewer",
+          div(
+            class = "mt-3 mb-3",
+            downloadButton(
+              ns("download_viewer_guide_pdf"),
+              "Download PDF Guide"
+            )
+          ),
           tags$iframe(
             style = "height:100vh; width:100%; scrolling=yes",
-            src = "www/lit_tag_viewer_guide.pdf"
+            src = "www/lit_tag_viewer_guide.html"
           )
         ),
         nav_panel(

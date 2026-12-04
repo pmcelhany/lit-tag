@@ -1,6 +1,9 @@
 ---
 title: "lit-tag-builder User Guide"
 format:
+  html:
+    embed-resources: true
+    format-links: false
   pdf:
     include-in-header:
       text: |

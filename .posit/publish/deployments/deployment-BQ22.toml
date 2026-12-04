@@ -10,9 +10,9 @@ id = "fc6a235a-0108-4ca3-9b1d-c6828d8b471f"
 dashboard_url = "https://connect.fisheries.noaa.gov/connect/#/apps/fc6a235a-0108-4ca3-9b1d-c6828d8b471f"
 direct_url = "https://connect.fisheries.noaa.gov/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/"
 logs_url = "https://connect.fisheries.noaa.gov/connect/#/apps/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/logs"
-deployed_at = "2026-11-04T22:36:36.219Z"
-bundle_id = "7796"
-bundle_url = "https://connect.fisheries.noaa.gov/__api__/v1/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/bundles/7796/download"
+deployed_at = "2026-12-03T22:54:30.267Z"
+bundle_id = "8315"
+bundle_url = "https://connect.fisheries.noaa.gov/__api__/v1/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/bundles/8315/download"
 files = [
     ".posit/publish/deployments/deployment-BQ22.toml",
     ".posit/publish/mcdrxfisheries-lit-db-viewer-t-AS9F.toml",
@@ -44,7 +44,9 @@ files = [
     "R/viewer_server_utils.R",
     "R/viewer_ui.R",
     "app.R",
+    "data/mcdr-x-fisheries-lit-tag-categories-old.xlsx",
     "data/mcdr-x-fisheries-lit-tag-categories.xlsx",
+    "data/mcdr-x-fisheries-lit-tag-database-old.csv",
     "data/mcdr-x-fisheries-lit-tag-database.csv",
     "data/mcdr_example.zip",
     "data/unicorn_example.zip",
@@ -4747,6 +4749,23 @@ requirements = [
     "askpass",
 ]
 hash = "cfb0063e43e91f0fb8114b4cacbc0943"
+
+[renv.packages.openxlsx]
+package = "openxlsx"
+version = "4.2.8.1"
+source = "Repository"
+repository = "CRAN"
+requirements = [
+    "R",
+    "Rcpp",
+    "grDevices",
+    "methods",
+    "stats",
+    "stringi",
+    "utils",
+    "zip",
+]
+hash = "a1565bd9ee11620aeea591cc037b3aa1"
 
 [renv.packages.otel]
 package = "otel"

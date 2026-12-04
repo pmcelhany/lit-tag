@@ -16,7 +16,10 @@ builder_ui <- function(id) {
   page_navbar(
     ## App title --------------------------------
     title = div(
-      img(src = "www/lit_tag_logo_1.png", style = "max-height: 8vh; min-height: 50px; object-fit: contain;"),
+      img(
+        src = "www/lit_tag_logo_1.png",
+        style = "max-height: 8vh; min-height: 50px; object-fit: contain;"
+      ),
       h1("Builder"),
       HTML("&nbsp; &nbsp;"),
       style = "color: brown; display: flex; align-items: center;"
@@ -34,7 +37,11 @@ builder_ui <- function(id) {
       ),
       useWaiter(),
       layout_columns(
-        col_widths = breakpoints(md = c(12, 12, 12), lg = c(6, 6, 12), xl = c(4, 4, 4)),
+        col_widths = breakpoints(
+          md = c(12, 12, 12),
+          lg = c(6, 6, 12),
+          xl = c(4, 4, 4)
+        ),
         ### Left panel: database path and table of papers ---------------------
         card(
           card_header(h3("Paper table")),
@@ -106,7 +113,8 @@ builder_ui <- function(id) {
     nav_panel(
       h2("New database"),
       layout_sidebar(
-        sidebar = sidebar(h3("Create a new lit-tag database"),
+        sidebar = sidebar(
+          h3("Create a new lit-tag database"),
           div(class = "mb-3"),
           div(class = "mb-3"),
           fileInput(
@@ -125,7 +133,7 @@ builder_ui <- function(id) {
           downloadButton(ns("new_database"), "Download new database")
         ),
         h3(textOutput(ns("nrow_new_db"))),
-          h3(textOutput(ns("n_new_tags")))
+        h3(textOutput(ns("n_new_tags")))
       )
     ),
 
@@ -133,7 +141,8 @@ builder_ui <- function(id) {
     nav_panel(
       h2("Sync Zotero"),
       layout_sidebar(
-        sidebar = sidebar(fileInput(
+        sidebar = sidebar(
+          fileInput(
             ns("sync_database_csv"),
             h4("Database to sync"),
             multiple = FALSE,
@@ -157,10 +166,10 @@ builder_ui <- function(id) {
           )
         ),
         h4(textOutput(ns("n_init_db"))),
-          h4(textOutput(ns("n_zotero"))),
-          h4(textOutput(ns("n_new_keys"))),
-          h4(textOutput(ns("n_old_key"))),
-          h4(textOutput(ns("n_new_db")))
+        h4(textOutput(ns("n_zotero"))),
+        h4(textOutput(ns("n_new_keys"))),
+        h4(textOutput(ns("n_old_key"))),
+        h4(textOutput(ns("n_new_db")))
       )
     ),
     ## Database maintenance panel --------------------------------
@@ -172,7 +181,8 @@ builder_ui <- function(id) {
         tabPanel(
           "Database contents",
           layout_sidebar(
-        sidebar = sidebar(h3(
+            sidebar = sidebar(
+              h3(
                 "This tab shows all contents of db, not just options from categories file"
               ),
               div(class = "mb-3"),
@@ -190,14 +200,15 @@ builder_ui <- function(id) {
               HTML("<b>Noted fields</b>"),
               DT::DTOutput(ns("db_notes_table"))
             ),
-        DT::DTOutput(ns("db_tags_table"))
-      )
+            DT::DTOutput(ns("db_tags_table"))
+          )
         ),
         ### Compare databases -------------------------
         tabPanel(
           "Compare databases",
           layout_sidebar(
-        sidebar = sidebar(fileInput(
+            sidebar = sidebar(
+              fileInput(
                 ns("compare_db_1"),
                 h4("Database to compare #1"),
                 multiple = FALSE,
@@ -213,11 +224,11 @@ builder_ui <- function(id) {
               htmlOutput(ns("n_papers_compare_1")),
               htmlOutput(ns("n_papers_compare_2"))
             ),
-        h3("Papers in db #1, but not in db #2"),
-              DTOutput(ns("papers_in_1_not_2")),
-              h3("Papers in db #2, but not in db #1"),
-              DTOutput(ns("papers_in_2_not_1"))
-      )
+            h3("Papers in db #1, but not in db #2"),
+            DTOutput(ns("papers_in_1_not_2")),
+            h3("Papers in db #2, but not in db #1"),
+            DTOutput(ns("papers_in_2_not_1"))
+          )
         ),
         ### Replace/delete data -----------------
         tabPanel(
@@ -304,7 +315,8 @@ builder_ui <- function(id) {
         tabPanel(
           "Combine databases",
           layout_sidebar(
-        sidebar = sidebar(fileInput(
+            sidebar = sidebar(
+              fileInput(
                 ns("combine_dbs"),
                 h4("Databases to combine"),
                 multiple = TRUE,
@@ -326,8 +338,8 @@ builder_ui <- function(id) {
                 "Download combined database"
               )
             ),
-        h3(htmlOutput(ns("n_combined")))
-      )
+            h3(htmlOutput(ns("n_combined")))
+          )
         )
       )
     ),
@@ -336,7 +348,8 @@ builder_ui <- function(id) {
     nav_panel(
       h2("New Zotero"),
       layout_sidebar(
-        sidebar = sidebar(fileInput(
+        sidebar = sidebar(
+          fileInput(
             ns("database_nz_csv"),
             h4("Old Keys Database File"),
             multiple = FALSE,
@@ -363,10 +376,10 @@ builder_ui <- function(id) {
           )
         ),
         textOutput(ns("n_old_key_db")),
-          textOutput(ns("ris_generated")),
-          textOutput(ns("n_new_key_zotero")),
-          textOutput(ns("n_new_key_db")),
-          textOutput(ns("n_new_key_db_missing"))
+        textOutput(ns("ris_generated")),
+        textOutput(ns("n_new_key_zotero")),
+        textOutput(ns("n_new_key_db")),
+        textOutput(ns("n_new_key_db_missing"))
       )
     ),
 
@@ -376,20 +389,28 @@ builder_ui <- function(id) {
       navset_pill(
         nav_panel(
           "lit-tag-builder",
+          div(
+            class = "mt-3 mb-3",
+            downloadButton(
+              ns("download_builder_guide_pdf"),
+              "Download PDF Guide"
+            )
+          ),
           tags$iframe(
             style = "height:100vh; width:100%; scrolling=yes",
-            src = "www/lit_tag_builder_guide.pdf"
+            src = "www/lit_tag_builder_guide.html"
           )
         ),
         nav_panel(
           "example files",
           layout_sidebar(
-        sidebar = sidebar(downloadButton(ns("unicorn_example"), "Unicorn db example files"),
+            sidebar = sidebar(
+              downloadButton(ns("unicorn_example"), "Unicorn db example files"),
               div(class = "mb-3"),
               div(class = "mb-3"),
               downloadButton(ns("mcdr_example"), "mCDR db example files")
             )
-      )
+          )
         )
       )
     )
