@@ -29,29 +29,29 @@ app_server <- function(input, output, session) {
     )
   }
 
-  if (is_mcdr) {
-    showModal(
-      modalDialog(
-        tags$iframe(
-          style = "height: 400px; width: 100%; border: none;",
-          src = "www/mcdr_pop_up.html"
-        ),
-        size = "m",
-        easyClose = FALSE,
-        footer = tagList(
-          tags$button(
-            type = "button",
-            class = "btn btn-default btn-secondary",
-            "data-dismiss" = "modal",
-            "data-bs-dismiss" = "modal",
-            "Close"
+  if (pre_load_active) {
+    if (is_mcdr) {
+      showModal(
+        modalDialog(
+          tags$iframe(
+            style = "height: 400px; width: 100%; border: none;",
+            src = "www/mcdr_pop_up.html"
+          ),
+          size = "m",
+          easyClose = FALSE,
+          footer = tagList(
+            tags$button(
+              type = "button",
+              class = "btn btn-default btn-secondary",
+              "data-dismiss" = "modal",
+              "data-bs-dismiss" = "modal",
+              "Close"
+            )
           )
         )
       )
-    )
-  }
+    }
 
-  if (pre_load_active) {
     # Skip selection and load viewer directly
     output$module_ui_container <- renderUI({
       viewer_ui("viewer_instance")
@@ -119,8 +119,8 @@ app_server <- function(input, output, session) {
         viewer_server("viewer_instance")
       }
 
-      #dismiss dialog
-      removeModal()
+      #dismiss dialog (no longer needed because dialog is handled on the client side, but we also removed the global one earlier, so this might be clearing our startup modal)
+      # removeModal()
     })
   }
 }
