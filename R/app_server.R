@@ -18,6 +18,8 @@ app_server <- function(input, output, session) {
   }
   is_mcdr <- grepl("mCDRxFisheries", as.character(app_title))
 
+  has_shown_modal <- reactiveVal(FALSE)
+
   pre_load_active <- FALSE
   if (has_db && has_cat) {
     pre_load_active <- TRUE
@@ -29,10 +31,18 @@ app_server <- function(input, output, session) {
     )
   }
 
-  # Use session$onFlushed to ensure the modal is triggered after the UI is rendered
-  session$onFlushed(
-    function() {
-      if (is_mcdr) {
+  # Note: `session$onFlushed` still runs too early sometimes, and using
+  # a shinyjs delay or just observing the UI element provides a more reliable
+  # way to ensure the modal shows up without flashing. Since we don't have shinyjs,
+  # we can use a standard `observeEvent` pattern combined with a short `invalidateLater` delay
+  # to make absolutely sure the UI has finished resetting before we trigger the modal.
+
+  observe({
+    req(is_mcdr)
+    req(!has_shown_modal())
+    invalidateLater(500) # give UI half a second to finish rendering
+    isolate({
+      if (!has_shown_modal()) {
         showModal(
           modalDialog(
             tags$iframe(
@@ -52,10 +62,11 @@ app_server <- function(input, output, session) {
             )
           )
         )
+        # disconnect the observer so it doesn't pop up again
+        has_shown_modal(TRUE)
       }
-    },
-    once = TRUE
-  )
+    })
+  })
 
   if (pre_load_active) {
     # Skip selection and load viewer directly
