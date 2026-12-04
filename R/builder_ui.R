@@ -41,7 +41,7 @@ builder_ui <- function(id) {
         tags$link(
           rel = "stylesheet",
           type = "text/css",
-          href = "www/styles.css"
+          href = "www/styles.css?v=3"
         )
       ),
       useWaiter(),

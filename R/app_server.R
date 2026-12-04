@@ -137,7 +137,7 @@ app_server <- function(input, output, session) {
             tags$link(
               rel = "stylesheet",
               type = "text/css",
-              href = "www/styles.css"
+              href = "www/styles.css?v=3"
             )
           ),
           h3("Select the module for this lit-tag session."),
