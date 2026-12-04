@@ -31,42 +31,90 @@ app_server <- function(input, output, session) {
     )
   }
 
-  # Instead of using an arbitrary delay or racing `renderUI`, the cleanest way
-  # in Shiny to show a modal that persists after a full UI render is to wait
-  # for the `renderUI` to finish and flush, then send the modal.
-  # To avoid racing with the initial app load, we can observe the input
-  # of the rendered UI, or use a slightly longer delay if it's very slow.
+  # In Shiny, if you call `showModal()` on the same tick as `renderUI()` for the
+  # parent container, the `renderUI` replacement of the DOM destroys the modal.
+  # The most robust way to handle an initialization modal is to observe the
+  # UI element that is being rendered and only trigger the modal once that
+  # element exists. However, if the element updates multiple times (like during module selection),
+  # we only want it to pop once.
 
-  observe({
-    req(is_mcdr)
-    req(!has_shown_modal())
-    invalidateLater(1500) # give UI 1.5 seconds to finish rendering and replacing DOM
-    isolate({
-      if (!has_shown_modal()) {
-        showModal(
-          modalDialog(
-            tags$iframe(
-              style = "height: 400px; width: 100%; border: none;",
-              src = "www/mcdr_pop_up.html"
-            ),
-            size = "m",
-            easyClose = FALSE,
-            footer = tagList(
-              tags$button(
-                type = "button",
-                class = "btn btn-default btn-secondary",
-                "data-dismiss" = "modal",
-                "data-bs-dismiss" = "modal",
-                "Close"
+  observeEvent(
+    input$lit_tag_module,
+    {
+      if (is_mcdr && !has_shown_modal()) {
+        # The UI is already built for module selection, but wait a moment
+        # for any subsequent renderUIs to finish
+        session$onFlushed(
+          function() {
+            if (!has_shown_modal()) {
+              showModal(
+                modalDialog(
+                  tags$iframe(
+                    style = "height: 400px; width: 100%; border: none;",
+                    src = "www/mcdr_pop_up.html"
+                  ),
+                  size = "m",
+                  easyClose = FALSE,
+                  footer = tagList(
+                    tags$button(
+                      type = "button",
+                      class = "btn btn-default btn-secondary",
+                      "data-dismiss" = "modal",
+                      "data-bs-dismiss" = "modal",
+                      "Close"
+                    )
+                  )
+                )
               )
-            )
-          )
+              has_shown_modal(TRUE)
+            }
+          },
+          once = TRUE
         )
-        # disconnect the observer so it doesn't pop up again
-        has_shown_modal(TRUE)
       }
-    })
-  })
+    },
+    ignoreNULL = FALSE,
+    once = TRUE
+  )
+
+  # For pre-loaded apps, `input$lit_tag_module` doesn't get triggered.
+  # We can trigger off the main container instead.
+  if (pre_load_active) {
+    observeEvent(
+      input$viewer_instance,
+      {
+        if (is_mcdr && !has_shown_modal()) {
+          session$onFlushed(
+            function() {
+              showModal(
+                modalDialog(
+                  tags$iframe(
+                    style = "height: 400px; width: 100%; border: none;",
+                    src = "www/mcdr_pop_up.html"
+                  ),
+                  size = "m",
+                  easyClose = FALSE,
+                  footer = tagList(
+                    tags$button(
+                      type = "button",
+                      class = "btn btn-default btn-secondary",
+                      "data-dismiss" = "modal",
+                      "data-bs-dismiss" = "modal",
+                      "Close"
+                    )
+                  )
+                )
+              )
+              has_shown_modal(TRUE)
+            },
+            once = TRUE
+          )
+        }
+      },
+      ignoreNULL = FALSE,
+      once = TRUE
+    )
+  }
 
   if (pre_load_active) {
     # Skip selection and load viewer directly
