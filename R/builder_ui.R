@@ -13,6 +13,15 @@
 # Supported tag types: "check_box_single", "check_box_multiple", "text_box", "date", and "number"
 builder_ui <- function(id) {
   ns <- NS(id)
+
+  golem_opts <- golem::get_golem_options()
+  app_title <- if (!is.null(golem_opts$app_title)) {
+    golem_opts$app_title
+  } else {
+    "Builder"
+  }
+  is_mcdr <- grepl("mCDRxFisheries", as.character(app_title))
+
   page_navbar(
     ## App title --------------------------------
     title = div(
@@ -385,7 +394,7 @@ builder_ui <- function(id) {
 
     ## Help panel ------------------------
     nav_panel(
-      h2("Help"),
+      if (is_mcdr) h2("Resources") else h2("Help"),
       navset_pill(
         nav_panel(
           "lit-tag-builder",
@@ -401,17 +410,38 @@ builder_ui <- function(id) {
             src = "www/lit_tag_builder_guide.html"
           )
         ),
-        nav_panel(
-          "example files",
-          layout_sidebar(
-            sidebar = sidebar(
-              downloadButton(ns("unicorn_example"), "Unicorn db example files"),
-              div(class = "mb-3"),
-              div(class = "mb-3"),
-              downloadButton(ns("mcdr_example"), "mCDR db example files")
+        if (is_mcdr) {
+          nav_panel(
+            "mCDRxFisheries metadata",
+            div(
+              class = "mt-3 mb-3",
+              downloadButton(
+                ns("download_mcdr_metadata_pdf"),
+                "Download PDF Metadata"
+              )
+            ),
+            tags$iframe(
+              style = "height:100vh; width:100%; scrolling=yes",
+              src = "www/mCDRxFisheries Literature Database Metadata.html"
             )
           )
-        )
+        },
+        if (!is_mcdr) {
+          nav_panel(
+            "example files",
+            layout_sidebar(
+              sidebar = sidebar(
+                downloadButton(
+                  ns("unicorn_example"),
+                  "Unicorn db example files"
+                ),
+                div(class = "mb-3"),
+                div(class = "mb-3"),
+                downloadButton(ns("mcdr_example"), "mCDR db example files")
+              )
+            )
+          )
+        }
       )
     )
   )

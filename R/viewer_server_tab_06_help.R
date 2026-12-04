@@ -11,6 +11,19 @@ viewer_server_tab_06_help <- function() {
     contentType = "application/pdf"
   )
 
+  output$download_mcdr_metadata_pdf <- downloadHandler(
+    filename = function() {
+      "mCDRxFisheries_Literature_Database_Metadata.pdf"
+    },
+    content = function(file) {
+      file.copy(
+        app_sys("app/www/mCDRxFisheries Literature Database Metadata.pdf"),
+        file
+      )
+    },
+    contentType = "application/pdf"
+  )
+
   output$download_ris <- downloadHandler(
     filename = function() {
       paste("fisheries_mcdr_Zotero_2025_10_29", "ris", sep = ".")

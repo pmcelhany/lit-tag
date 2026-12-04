@@ -12,6 +12,19 @@ builder_server_tab_06_help <- function() {
     contentType = "application/pdf"
   )
 
+  output$download_mcdr_metadata_pdf <- downloadHandler(
+    filename = function() {
+      "mCDRxFisheries_Literature_Database_Metadata.pdf"
+    },
+    content = function(file) {
+      file.copy(
+        app_sys("app/www/mCDRxFisheries Literature Database Metadata.pdf"),
+        file
+      )
+    },
+    contentType = "application/pdf"
+  )
+
   output$unicorn_example <- downloadHandler(
     filename = function() {
       "unicorn_example.zip"

@@ -21,6 +21,8 @@ viewer_ui <- function(id) {
   } else {
     "Viewer"
   }
+
+  is_mcdr <- grepl("mCDRxFisheries", as.character(app_title))
   app_icon <- if (!is.null(golem_opts$app_icon)) {
     golem_opts$app_icon
   } else {
@@ -98,7 +100,10 @@ viewer_ui <- function(id) {
           # Always show load and download buttons
           uiOutput(ns("load_button")),
           div(class = "mb-4"),
-          downloadButton(ns("download_db"), "Download database"),
+          downloadButton(
+            ns("download_db"),
+            if (is_mcdr) "View database" else "Download database"
+          ),
           div(class = "mb-4"),
           downloadButton(ns("download_tag_cat"), "Download tag categories"),
           div(class = "mb-4"),
@@ -382,7 +387,7 @@ viewer_ui <- function(id) {
     ),
     ## Help panel ------------------------
     nav_panel(
-      h2("Help"),
+      if (is_mcdr) h2("Resources") else h2("Help"),
       navset_pill(
         nav_panel(
           "lit-tag-viewer",
@@ -398,18 +403,36 @@ viewer_ui <- function(id) {
             src = "www/lit_tag_viewer_guide.html"
           )
         ),
-        nav_panel(
-          "example files",
-          layout_sidebar(
-            sidebar = sidebar(
-              # downloadButton(ns("unicorn_example"),
-              #                "Unicorn db example files"),
-              # div(class = "mb-3"),
-              # div(class = "mb-3"),
-              downloadButton(ns("mcdr_example"), "mCDR db example files")
+        if (is_mcdr) {
+          nav_panel(
+            "mCDRxFisheries metadata",
+            div(
+              class = "mt-3 mb-3",
+              downloadButton(
+                ns("download_mcdr_metadata_pdf"),
+                "Download PDF Metadata"
+              )
+            ),
+            tags$iframe(
+              style = "height:100vh; width:100%; scrolling=yes",
+              src = "www/mCDRxFisheries Literature Database Metadata.html"
             )
           )
-        )
+        },
+        if (!is_mcdr) {
+          nav_panel(
+            "example files",
+            layout_sidebar(
+              sidebar = sidebar(
+                # downloadButton(ns("unicorn_example"),
+                #                "Unicorn db example files"),
+                # div(class = "mb-3"),
+                # div(class = "mb-3"),
+                downloadButton(ns("mcdr_example"), "mCDR db example files")
+              )
+            )
+          )
+        }
       )
     )
   )

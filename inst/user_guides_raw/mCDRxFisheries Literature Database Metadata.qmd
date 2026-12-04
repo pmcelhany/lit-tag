@@ -1,0 +1,131 @@
+---
+title: "mCDRxFisheries Literature Database Metadata"
+date: "2025-06-13"
+date-modified: "2026-12-02"
+format:
+  html:
+    toc: true
+    embed-resources: true
+  pdf:
+    toc: true
+---
+
+## Overview
+
+This document provides an overview of the literature search and tagging criteria applied to the Marine Carbon Dioxide Removal (mCDR)xFisheries Literature Database.
+
+This database was curated to highlight the literature that is relevant to the intersection of mCDR and fisheries and aquaculture research. Literature searches were performed between February and July 2025. Tagging was performed after reading the abstracts of the papers using the criteria outlined in this document. The database app was developed by Paul McElhany and the tagging was completed by Kalina Grabb and Madison Wood.
+
+Do you have papers that you recommend adding and/or tagging that can be improved? Feel free to contact Paul McElhany (paul.mcelhany@noaa.gov), Kalina Grabb (kalina.grabb@dal.ca), or Madison Wood (madison.wood@noaa.gov).
+
+Recommended citation for the mCDR database: Grabb, K. C., Wood, M. M., McElhany, P. (2025). “Marine Carbon Dioxide Removal (mCDR)xFisheries Literature Database”, NOAA Fisheries, https://connect.fisheries.noaa.gov/mcdrxfisheries-lit-db-viewer/
+
+## Background
+
+The mCDRxFisheries Database was created as an output of two International Council for Exploration of the Seas (ICES) workshops focused on the potential impact of mCDR on fisheries and aquaculture species and management (ICES, 2024). The workshops led to the development of several publications, the formation of the ICES Working Group on mCDR Interactions with Ecosystems, Fisheries and Aquaculture, and a UN Ocean Decade project entitled “Ocean mitigation and impacts to ecosystems and people.” To learn more about these related efforts, please visit https://pml.ac.uk/science/mcdrfish/.
+
+## Related Publications
+
+* McElhany, P., Grabb, KC., and Wood, MM. (pre-print). lit-tag: An app for adding custom tags and notes to a citation database. arXiv. https://doi.org/10.48550/arXiv.2603.19238
+* Grabb, KC., Wood, MM., McElhany, P. (pre-print). An annotated literature database to support research on marine carbon dioxide removal (mCDR) and fisheries impacts. CDRxiv. https://doi.org/10.70212/cdrxiv.2026519.v1
+* Gurney-Smith H, Grabb KC, Findlay HS, Edwards PET, Jewett EB, Kitch GD, McElhany P, Schumann S, Sordo L, Wood MM, Balestri E, Cape M, Culhane F, Faucher G, Hall R, Haugan PM, Howe J, Methratta ET, Sanchez N, Stiasny M. (in press). Current knowledge and research gaps in potential interactions between marine carbon dioxide removal (mCDR), fisheries and marine ecosystems. ICES Journal of Marine Science.
+* Grabb KC, Samantha Clevenger, Helen S Findlay, Helen Gurney-Smith, E B Jewett, Gabriella D Kitch, Paul McElhany, Ken Paul, Sarah Schumann. (2025). The importance of engagement with fisheries, aquaculture, and Indigenous communities in the planning and implementation of marine carbon dioxide removal (mCDR), ICES Journal of Marine Science. https://doi.org/10.1093/icesjms/fsaf198
+
+## Literature Search
+
+### Systematic search
+
+Papers were identified via systematic keyword searches in Google Scholar (Table 1). Google Scholar was selected to provide broad, interdisciplinary coverage of peer-reviewed journal articles, theses, and expert reports. All searches were conducted in English. The top 100 Google Scholar results (sorted by relevance) for each search term were added to a Zotero library. We recognize that Google Scholar searches are not deterministic and can depend on the user, location, and other influences. To help cover the wide array of possible outcomes, we used overlapping search terms and included enough results (e.g. 100 papers for each search term) that many of the papers were overlapping between search terms.
+
+### Community-sourced collections
+
+Existing collections of literature related to the intersection of mCDR and fisheries were added to the results of the systematic search. These databases included the ICES Workshop on mCDR and Fisheries community Zotero (ICES, 2025) and an ocean alkalinity enhancement literature database compiled by the Carbon to Sea Initiative (Carbon to Sea, 2025).
+
+## Criteria for Inclusion
+
+Following systematic search, papers were included in the literature database if at least one of the following criteria were met:
+
+1. **Relevance to mCDR**: The paper addressed one of the six targeted carbon dioxide removal approaches that leverage ocean processes or addressed technical or foundational science relevant to the implementation of such approaches. The six general mCDR approaches considered were ocean alkalinity enhancement, direct ocean capture, nutrient fertilization, macroalgae cultivation and sinking, artificial upwelling, and artificial downwelling. Other approaches (e.g., blue carbon) were not explicitly targeted by our searches but included if the paper dealt with deliberate intervention for the purpose of removing and storing carbon.
+2. **Relevance to fisheries**: The paper investigated a biological response to a biogeochemical exposure that an mCDR approach could reasonably be expected to produce in a marine ecosystem, including effects on microalgae, macroalgae, and higher trophic levels. Relevant exposures include high pH, high alkalinity, low pCO2, and nutrient enrichment of micro- and macroalgae. Ocean acidification impacts were not explicitly targeted by our searches but included if the paper dealt with biological responses to carbonate chemistry changes like those that mCDR might produce.
+
+Papers were excluded from the database if:
+
+1. The paper did not focus on aquatic ecosystems or marine carbon removal strategies.
+2. The paper investigated biological responses to exposures that are not similar to expected mCDR exposures (e.g., ocean acidification experiments that did not include high pH exposures).
+3. The paper focused only on carbon storage in the ocean (e.g., subseafloor injection or terrestrial biomass sinking) or only on carbon capture (e.g., cultivation of macroalgae), rather than removal and storage via ocean processes.
+4. Only full papers were included, while other media and written work was excluded, such as abstract for conferences, web and news articles/blogs, videos, etc.
+
+## Tagging Criteria
+
+### 1.1 General
+
+**mCDR focus**: This criterion differentiates papers that address mCDR generally without focus on any specific method(s) (General mCDR), papers that specifically address one or more mCDR methodology (Specific mCDR), and papers that do not address mCDR but are within the scope of the inclusion criteria (Associated fields). Papers that do not explicitly mention carbon removal were considered to be Specific mCDR when the paper addressed foundational science, technology, or engineering topics directly relevant to the development or application of mCDR method(s) (e.g., testing of an artificial upwelling device for stimulating productivity).
+
+**mCDR method**: Specific mCDR method(s) discussed in the papers are selected for those papers identified as Specific mCDR. Six methods are included: Artificial downwelling, Artificial upwelling, Direct ocean removal, Macroalgae cultivation and sinking, Ocean alkalinity enhancement, and Ocean nutrient fertilization (microalgae growth and sinking or storage).
+
+**Paper type**: Papers are identified as Comment, Original research, Perspective, Report, or Review. In cases where a paper might fit multiple selections, the single best tag was applied.
+
+**Type of method used**: The type of method(s) used are selected for Original research papers to describe the methodology applied in the research study. Selections include: Expert interview, Field study, Lab experiment, Mesocosm, Modeling, and Observation. In cases where none of the listed methods applied to the study, not_applicable is selected.
+
+**Paper topic**: The paper topic category includes an inexhaustive selection of specific research areas and subfields that may apply to mCDR or mCDR-related studies (e.g., measurement, verification and reporting (MRV), biological response studies (Species sensitivity), or policy recommendations (Governance)). Topics addressed and/or discussed in the paper were selected to assist users in filtering, but selections do not necessarily capture all topics mentioned in the paper.
+
+**Adjacent topic to mCDR**: Selected adjacent topics categorize papers from non-mCDR fields that may intersect with mCDR research. For example, Acid rain may be relevant to enhanced weathering mCDR, Aquaculture and Blue carbon may overlap with biological mCDR approaches and techniques often used in mCDR, and Ocean acidification may be relevant to biological sensitivity experiments and alkalinity enhancement. Papers that relate to general carbonate chemistry are tagged as Fundamental carbonate chemistry.
+
+**Adjacent topic to Fisheries**: Selected adjacent topics identify how papers may be relevant to fisheries research. For example, Aquaculture activities can supplement wild fisheries, changes in the Biological carbon pump may alter food webs, Fisheries practices may describe management, conservation, and other human-related activities, Higher trophic level indicates studies of species that may be higher in the food web and/or harvested, Lower trophic level indicates studies of species at the base of the food web (e.g., plankton), and Nutrient dynamics applies to studies that examine nutrient cycling that may impact marine life.
+
+### 1.2 Location
+
+**Ocean basin**: The ocean basin is defined for papers that explicitly take place within or examine a specific region of the ocean (e.g., Arctic, Atlantic, Global, Pacific, Southern Ocean, etc.). These include field studies conducted in the ocean, model studies that simulated global or regional ocean basins, and experimental studies that obtained samples from a specific location in the ocean. The nearest and/or adjacent ocean basin was chosen if the study location was identified with greater specificity than the tag options. The Global tag typically applies to model domains that span global systems, as well as papers that use a global framework for a review or an assessment.
+
+**Geopolitical area**: The geopolitical area is defined when explicitly mentioned in the paper. The geopolitical area (e.g., Africa, Antarctica, Australia, Canada, Europe, United States, etc.) may indicate the location where original research was performed, or it may refer to the geographic and/or political area discussed in a comment, perspective, report, or review paper. The geopolitical tags were broadly defined and are not comprehensive; the nearest applicable region may have been selected.
+
+**Habitat type**: The habitat type is defined when explicitly mentioned in the paper. Papers that include sample collection, field studies, and/or modeling in specific habitats are tagged to indicate the habitat type(s) (e.g., Estuary, Nearshore, Open ocean, Wetlands, etc.).
+
+**Depth**: The depth is defined for papers that specifically collected samples from, modeled, or investigated phenomena at specific ocean depth(s): Benthic, Deep ocean, Mid-depth, or Surface.
+
+**Experiment location**: The experiment location is defined for original research papers that conducted experiments in the Laboratory, a Mesocosm, or in the Field.
+
+### 1.3 Species
+
+**Species common name**: The common name(s) of species studied or discussed in the paper are listed if reported by the authors.
+
+**Species scientific name**: The scientific name(s) of species studied or discussed in the paper are listed if reported by the authors.
+
+**Taxon**: The taxon of the species studied or discussed in the paper is selected for species belonging to the following groups: Bivalve, Crustacean, Echinoderm, Fish, Macroalgae, Microbes, Phytoplankton, and Zooplankton. For papers that include species of other taxonomic groups, the tag Other is selected.
+
+**Life stage**: The life stage(s) of the species studied or discussed in the paper are selected if reported by the authors. Life stages include Adult, Egg, Juvenile, and Larvae.
+
+### 1.4 Treatment
+
+**Exposure**: Exposure describes the type of intervention that was applied to the study system during an experiment. These interventions include chemical additions to the system (Chemical), addition of deep water through upwelling (Deep water), electrochemical alteration of water chemistry (Electrochemical), direct manipulation of carbon dioxide levels (i.e. via bubbling and mixing) (Low CO2), addition of manufacturing by-productions (i.e. slag, concrete, etc.) (Manufacturing byproduct), and mineral additions (Mineral). In cases where natural processes that mimic these interventions were utilized for experiments, Natural exposure is selected. For papers that apply other types of exposure, the tag Other is selected. Simulated exposures in modeling studies are not considered (not_applicable), nor are review papers that describe or synthesize experimental results to avoid duplicative counting of original research and subsequent reviews.
+
+**Chemical/mineral added**: For studies that involve chemical or mineral exposure, the specific chemical(s) and/or mineral(s) applied are selected if reported by the authors. Common additions include: Calcium carbonate derivatives, Dust, Iron sulfate, Sodium hydroxide, and Olivine. For studies that utilize other materials, the tag Other is selected.
+
+**Response observed**: This criterion identifies whether a biological response was assessed and reported in the paper when an exposure was noted. Selection of No effect on biology indicates that an experimental study with one or more exposure(s) found no species response for the biological parameters measured. Selection of Biological effect observed indicates that an experimental study with one or more exposure(s) identified at least one species response for the biological parameters measured. Studies that did not assess biological response are tagged Biological effect not investigated.
+
+### Table 1: Search terms used in Google Scholar to compile the literature database.
+
+| Target | Search Term |
+| :--- | :--- |
+| mCDR methods | ocean nutrient fertilization |
+| | ocean iron fertilization |
+| | mCDR OIF |
+| | mCDR ONF |
+| | macroalgae cultivation for carbon removal |
+| | macroalgae sinking for carbon removal |
+| | biomass cultivation for marine carbon dioxide removal |
+| | biomass sinking for marine carbon dioxide removal |
+| | direct ocean carbon capture and storage |
+| | direct ocean removal |
+| | artificial upwelling |
+| | artificial downwelling |
+| Similar biogeochemical manipulations | high pH + marine biological sensitivity |
+| | elevated pH + marine biological sensitivity |
+| | increased alkalinity + marine biological sensitivity |
+| | elevated alkalinity + marine biological sensitivity |
+| | low pCO2 + marine biological sensitivity |
+| | low DIC + marine biological sensitivity |
+| | nutrient enrichment + marine biological sensitivity |
+| | iron enrichment + marine biological sensitivity |
+| General topic | mCDR and fisheries |
+| | mCDR and aquaculture |

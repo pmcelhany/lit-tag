@@ -10,9 +10,9 @@ id = "fc6a235a-0108-4ca3-9b1d-c6828d8b471f"
 dashboard_url = "https://connect.fisheries.noaa.gov/connect/#/apps/fc6a235a-0108-4ca3-9b1d-c6828d8b471f"
 direct_url = "https://connect.fisheries.noaa.gov/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/"
 logs_url = "https://connect.fisheries.noaa.gov/connect/#/apps/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/logs"
-deployed_at = "2026-12-03T22:54:30.267Z"
-bundle_id = "8315"
-bundle_url = "https://connect.fisheries.noaa.gov/__api__/v1/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/bundles/8315/download"
+deployed_at = "2026-12-04T00:32:33.916Z"
+bundle_id = "8316"
+bundle_url = "https://connect.fisheries.noaa.gov/__api__/v1/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/bundles/8316/download"
 files = [
     ".posit/publish/deployments/deployment-BQ22.toml",
     ".posit/publish/mcdrxfisheries-lit-db-viewer-t-AS9F.toml",
@@ -55,8 +55,10 @@ files = [
     "docs/unicorn_example.zip",
     "inst/app/www/crab2.jpg",
     "inst/app/www/favicon.ico",
+    "inst/app/www/lit_tag_builder_guide.html",
     "inst/app/www/lit_tag_builder_guide.pdf",
     "inst/app/www/lit_tag_logo_1.png",
+    "inst/app/www/lit_tag_viewer_guide.html",
     "inst/app/www/lit_tag_viewer_guide.pdf",
     "inst/app/www/mcdr_x_fisheries_1.jpg",
     "inst/app/www/styles.css",
@@ -66,6 +68,7 @@ files = [
     "inst/report/lit_tag_report_template.pdf",
     "inst/report/lit_tag_report_template.qmd",
     "inst/user_guides_raw/.gitignore",
+    "inst/user_guides_raw/README.md",
     "inst/user_guides_raw/images_builder_guide/media/builder_compare_db_shot.png",
     "inst/user_guides_raw/images_builder_guide/media/builder_db_contents_shot.png",
     "inst/user_guides_raw/images_builder_guide/media/builder_db_maintenance_shot.png",
@@ -99,7 +102,10 @@ files = [
     "inst/user_guides_raw/images_viewer_guide/media/report.png",
     "inst/user_guides_raw/images_viewer_guide/media/search_tab.png",
     "inst/user_guides_raw/images_viewer_guide/media/summary_table.png",
+    "inst/user_guides_raw/lit_tag_builder_guide.html",
+    "inst/user_guides_raw/lit_tag_builder_guide.pdf",
     "inst/user_guides_raw/lit_tag_builder_guide.qmd",
+    "inst/user_guides_raw/lit_tag_viewer_guide.html",
     "inst/user_guides_raw/lit_tag_viewer_guide.pdf",
     "inst/user_guides_raw/lit_tag_viewer_guide.qmd",
     "quarto-1.5.57/bin/quarto",
