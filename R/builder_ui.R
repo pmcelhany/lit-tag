@@ -31,7 +31,11 @@ builder_ui <- function(id) {
       ),
       h1("Builder"),
       HTML("&nbsp; &nbsp;"),
-      style = "color: brown; display: flex; align-items: center;"
+      style = if (is_mcdr) {
+        "color: #0c2544; display: flex; align-items: center;"
+      } else {
+        "color: brown; display: flex; align-items: center;"
+      }
     ),
 
     ## Tag edit panel ---------------------
@@ -42,7 +46,14 @@ builder_ui <- function(id) {
           rel = "stylesheet",
           type = "text/css",
           href = "www/styles.css"
-        )
+        ),
+        if (is_mcdr) {
+          tags$link(
+            rel = "stylesheet",
+            type = "text/css",
+            href = "www/mcdr-styles.css"
+          )
+        }
       ),
       useWaiter(),
       layout_columns(

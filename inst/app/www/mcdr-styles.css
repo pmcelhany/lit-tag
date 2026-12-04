@@ -1,0 +1,43 @@
+/* mCDR specific styles override */
+
+/* Selected header menu */
+.navbar .nav-link.active {
+  color: #26749b !important;
+}
+
+/* Download buttons */
+.btn.btn-default.shiny-download-link {
+  background-color: #ceb982 !important;
+  border-color: #ceb982 !important;
+}
+
+/* Labels for menu items */
+.form-group label.control-label {
+  color: #26749b !important;
+}
+
+/* Filled header boxes (cards and accordions) */
+.card-header {
+  background-color: #26749b !important;
+}
+
+.accordion-header {
+  background-color: #26749b !important;
+}
+
+.accordion-button,
+.accordion-button.collapsed {
+  background-color: #26749b !important;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #26749b !important;
+}
+
+/* Search database page buttons */
+[id$="clear_all_criteria"],
+[id$="select_papers"] {
+  background-color: #76c4ca !important;
+  border-color: #76c4ca !important;
+  color: white !important;
+}
