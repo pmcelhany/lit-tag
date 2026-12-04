@@ -38,7 +38,7 @@ app_server <- function(input, output, session) {
             src = "www/mcdr_pop_up.html"
           ),
           size = "l",
-          easyClose = TRUE,
+          easyClose = FALSE,
           footer = modalButton("Close")
         )
       )
