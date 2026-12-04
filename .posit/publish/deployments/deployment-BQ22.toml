@@ -10,9 +10,9 @@ id = "fc6a235a-0108-4ca3-9b1d-c6828d8b471f"
 dashboard_url = "https://connect.fisheries.noaa.gov/connect/#/apps/fc6a235a-0108-4ca3-9b1d-c6828d8b471f"
 direct_url = "https://connect.fisheries.noaa.gov/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/"
 logs_url = "https://connect.fisheries.noaa.gov/connect/#/apps/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/logs"
-deployed_at = "2026-12-04T00:32:33.916Z"
-bundle_id = "8316"
-bundle_url = "https://connect.fisheries.noaa.gov/__api__/v1/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/bundles/8316/download"
+deployed_at = "2026-12-04T21:16:13.079Z"
+bundle_id = "8330"
+bundle_url = "https://connect.fisheries.noaa.gov/__api__/v1/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/bundles/8330/download"
 files = [
     ".posit/publish/deployments/deployment-BQ22.toml",
     ".posit/publish/mcdrxfisheries-lit-db-viewer-t-AS9F.toml",
@@ -60,6 +60,10 @@ files = [
     "inst/app/www/lit_tag_logo_1.png",
     "inst/app/www/lit_tag_viewer_guide.html",
     "inst/app/www/lit_tag_viewer_guide.pdf",
+    "inst/app/www/mCDRxFisheries Literature Database Metadata.html",
+    "inst/app/www/mCDRxFisheries Literature Database Metadata.pdf",
+    "inst/app/www/mcdr-styles.css",
+    "inst/app/www/mcdr_pop_up.html",
     "inst/app/www/mcdr_x_fisheries_1.jpg",
     "inst/app/www/styles.css",
     "inst/golem-config.yml",
@@ -108,6 +112,22 @@ files = [
     "inst/user_guides_raw/lit_tag_viewer_guide.html",
     "inst/user_guides_raw/lit_tag_viewer_guide.pdf",
     "inst/user_guides_raw/lit_tag_viewer_guide.qmd",
+    "inst/user_guides_raw/mCDRxFisheries Literature Database Metadata.html",
+    "inst/user_guides_raw/mCDRxFisheries Literature Database Metadata.pdf",
+    "inst/user_guides_raw/mCDRxFisheries Literature Database Metadata.qmd",
+    "inst/user_guides_raw/mCDRxFisheries-Literature-Database-Metadata.pdf",
+    "inst/user_guides_raw/mcdr_pop_up.qmd",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/bootstrap/bootstrap-973236bd072d72a04ee9cd82dcc9cb29.min.css",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/bootstrap/bootstrap-icons.css",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/bootstrap/bootstrap-icons.woff",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/bootstrap/bootstrap.min.js",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/clipboard/clipboard.min.js",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/anchor.min.js",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/popper.min.js",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/quarto.js",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/tippy.css",
+    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/tippy.umd.min.js",
     "quarto-1.5.57/bin/quarto",
     "quarto-1.5.57/bin/quarto.js",
     "quarto-1.5.57/bin/tools/x86_64/dart-sass/sass",
