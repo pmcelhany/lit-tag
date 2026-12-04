@@ -29,11 +29,9 @@ app_server <- function(input, output, session) {
     )
   }
 
-  # Wait for the UI to be fully rendered before showing the modal
-  # renderUI replaces the DOM which destroys any existing modals
-  shiny::observeEvent(
-    input$module_ui_container,
-    {
+  # Use session$onFlushed to ensure the modal is triggered after the UI is rendered
+  session$onFlushed(
+    function() {
       if (is_mcdr) {
         showModal(
           modalDialog(
@@ -56,9 +54,7 @@ app_server <- function(input, output, session) {
         )
       }
     },
-    once = TRUE,
-    ignoreInit = FALSE,
-    ignoreNULL = FALSE
+    once = TRUE
   )
 
   if (pre_load_active) {
