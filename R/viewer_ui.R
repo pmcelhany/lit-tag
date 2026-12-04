@@ -86,7 +86,7 @@ viewer_ui <- function(id) {
 
     ## Load database panel -------------------------
     nav_panel(
-      h2("Load database"),
+      if (is_mcdr) h2("View database") else h2("Load database"),
       layout_sidebar(
         sidebar = sidebar(
           # If in app data, show db info after loading
