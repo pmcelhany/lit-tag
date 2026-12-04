@@ -11,6 +11,13 @@ app_server <- function(input, output, session) {
   has_db <- !is.null(golem_opts$database_file)
   has_cat <- !is.null(golem_opts$categories_file)
 
+  app_title <- if (!is.null(golem_opts$app_title)) {
+    golem_opts$app_title
+  } else {
+    "lit-tag"
+  }
+  is_mcdr <- grepl("mCDRxFisheries", as.character(app_title))
+
   pre_load_active <- FALSE
   if (has_db && has_cat) {
     pre_load_active <- TRUE
@@ -20,6 +27,22 @@ app_server <- function(input, output, session) {
       type = "warning",
       duration = 10
     )
+  }
+
+  if (is_mcdr) {
+    observe({
+      showModal(
+        modalDialog(
+          tags$iframe(
+            style = "height: 600px; width: 100%; border: none;",
+            src = "www/mcdr_pop_up.html"
+          ),
+          size = "l",
+          easyClose = TRUE,
+          footer = modalButton("Close")
+        )
+      )
+    })
   }
 
   if (pre_load_active) {
