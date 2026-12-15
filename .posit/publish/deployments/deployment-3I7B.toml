@@ -2,22 +2,21 @@
 "$schema" = "https://cdn.posit.co/publisher/schemas/posit-publishing-record-schema-v3.json"
 server_type = "connect"
 server_url = "https://connect.fisheries.noaa.gov"
-client_version = "2.12.0"
-created_at = "2026-11-03T15:31:35.535Z"
+client_version = "2.14.0"
+created_at = "2026-12-14T22:48:43.082Z"
 type = "r-shiny"
-configuration_name = "mcdrxfisheries-lit-db-viewer-t-AS9F"
-id = "fc6a235a-0108-4ca3-9b1d-c6828d8b471f"
-dashboard_url = "https://connect.fisheries.noaa.gov/connect/#/apps/fc6a235a-0108-4ca3-9b1d-c6828d8b471f"
-direct_url = "https://connect.fisheries.noaa.gov/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/"
-logs_url = "https://connect.fisheries.noaa.gov/connect/#/apps/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/logs"
-deployed_at = "2026-12-04T21:16:13.079Z"
-bundle_id = "8330"
-bundle_url = "https://connect.fisheries.noaa.gov/__api__/v1/content/fc6a235a-0108-4ca3-9b1d-c6828d8b471f/bundles/8330/download"
+configuration_name = "mcdrxfisheries-lit-db-viewer-3S26"
+id = "4e5810ee-0348-4479-8d6a-64cef3e800db"
+dashboard_url = "https://connect.fisheries.noaa.gov/connect/#/apps/4e5810ee-0348-4479-8d6a-64cef3e800db"
+direct_url = "https://connect.fisheries.noaa.gov/content/4e5810ee-0348-4479-8d6a-64cef3e800db/"
+logs_url = "https://connect.fisheries.noaa.gov/connect/#/apps/4e5810ee-0348-4479-8d6a-64cef3e800db/logs"
+deployed_at = "2026-12-14T23:06:30.116Z"
+bundle_id = "8514"
+bundle_url = "https://connect.fisheries.noaa.gov/__api__/v1/content/4e5810ee-0348-4479-8d6a-64cef3e800db/bundles/8514/download"
 files = [
-    ".posit/publish/deployments/deployment-BQ22.toml",
-    ".posit/publish/mcdrxfisheries-lit-db-viewer-t-AS9F.toml",
+    ".posit/publish/deployments/deployment-3I7B.toml",
+    ".posit/publish/mcdrxfisheries-lit-db-viewer-3S26.toml",
     "DESCRIPTION",
-    "LICENSE",
     "NAMESPACE",
     "R/app_config.R",
     "R/app_server.R",
@@ -44,15 +43,9 @@ files = [
     "R/viewer_server_utils.R",
     "R/viewer_ui.R",
     "app.R",
-    "data/mcdr-x-fisheries-lit-tag-categories-old.xlsx",
     "data/mcdr-x-fisheries-lit-tag-categories.xlsx",
-    "data/mcdr-x-fisheries-lit-tag-database-old.csv",
     "data/mcdr-x-fisheries-lit-tag-database.csv",
-    "data/mcdr_example.zip",
-    "data/unicorn_example.zip",
     "data/zotero_fields.csv",
-    "docs/mcdr_example.zip",
-    "docs/unicorn_example.zip",
     "inst/app/www/crab2.jpg",
     "inst/app/www/favicon.ico",
     "inst/app/www/lit_tag_builder_guide.html",
@@ -62,7 +55,6 @@ files = [
     "inst/app/www/lit_tag_viewer_guide.pdf",
     "inst/app/www/mCDRxFisheries Literature Database Metadata.html",
     "inst/app/www/mCDRxFisheries Literature Database Metadata.pdf",
-    "inst/app/www/mcdr-styles.css",
     "inst/app/www/mcdr_pop_up.html",
     "inst/app/www/mcdr_x_fisheries_1.jpg",
     "inst/app/www/styles.css",
@@ -71,8 +63,6 @@ files = [
     "inst/report/lit_tag_report_template.html",
     "inst/report/lit_tag_report_template.pdf",
     "inst/report/lit_tag_report_template.qmd",
-    "inst/user_guides_raw/.gitignore",
-    "inst/user_guides_raw/README.md",
     "inst/user_guides_raw/images_builder_guide/media/builder_compare_db_shot.png",
     "inst/user_guides_raw/images_builder_guide/media/builder_db_contents_shot.png",
     "inst/user_guides_raw/images_builder_guide/media/builder_db_maintenance_shot.png",
@@ -106,28 +96,6 @@ files = [
     "inst/user_guides_raw/images_viewer_guide/media/report.png",
     "inst/user_guides_raw/images_viewer_guide/media/search_tab.png",
     "inst/user_guides_raw/images_viewer_guide/media/summary_table.png",
-    "inst/user_guides_raw/lit_tag_builder_guide.html",
-    "inst/user_guides_raw/lit_tag_builder_guide.pdf",
-    "inst/user_guides_raw/lit_tag_builder_guide.qmd",
-    "inst/user_guides_raw/lit_tag_viewer_guide.html",
-    "inst/user_guides_raw/lit_tag_viewer_guide.pdf",
-    "inst/user_guides_raw/lit_tag_viewer_guide.qmd",
-    "inst/user_guides_raw/mCDRxFisheries Literature Database Metadata.html",
-    "inst/user_guides_raw/mCDRxFisheries Literature Database Metadata.pdf",
-    "inst/user_guides_raw/mCDRxFisheries Literature Database Metadata.qmd",
-    "inst/user_guides_raw/mCDRxFisheries-Literature-Database-Metadata.pdf",
-    "inst/user_guides_raw/mcdr_pop_up.qmd",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/bootstrap/bootstrap-973236bd072d72a04ee9cd82dcc9cb29.min.css",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/bootstrap/bootstrap-icons.css",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/bootstrap/bootstrap-icons.woff",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/bootstrap/bootstrap.min.js",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/clipboard/clipboard.min.js",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/anchor.min.js",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/popper.min.js",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/quarto.js",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/tippy.css",
-    "inst/user_guides_raw/mcdr_pop_up_files/libs/quarto-html/tippy.umd.min.js",
     "quarto-1.5.57/bin/quarto",
     "quarto-1.5.57/bin/quarto.js",
     "quarto-1.5.57/bin/tools/x86_64/dart-sass/sass",
@@ -3350,20 +3318,36 @@ files = [
 "$schema" = "https://cdn.posit.co/publisher/schemas/posit-publishing-schema-v3.json"
 type = "r-shiny"
 entrypoint = "app.R"
-title = "mcdrxfisheries-lit-db-viewer-test"
+title = "mcdrxfisheries-lit-db-viewer"
 files = [
     "/app.R",
-    "/.posit/publish/mcdrxfisheries-lit-db-viewer-t-AS9F.toml",
-    "/.posit/publish/deployments/deployment-BQ22.toml",
     "/R",
+    "/.posit/publish/mcdrxfisheries-lit-db-viewer-3S26.toml",
+    "/.posit/publish/deployments/deployment-3I7B.toml",
     "/DESCRIPTION",
-    "/LICENSE",
     "/NAMESPACE",
-    "/data",
-    "/inst",
-    "/docs",
+    "/data/mcdr-x-fisheries-lit-tag-database.csv",
+    "/data/mcdr-x-fisheries-lit-tag-categories.xlsx",
+    "/data/zotero_fields.csv",
     "/quarto-1.5.57",
-    "/report/lit_tag_report_template.docx",
+    "/inst",
+    "/inst/user_guides_raw",
+    "!/inst/user_guides_raw/.gitignore",
+    "!/inst/user_guides_raw/README.md",
+    "/inst/user_guides_raw/images_builder_guide",
+    "/inst/user_guides_raw/images_viewer_guide",
+    "!/inst/user_guides_raw/lit_tag_builder_guide.html",
+    "!/inst/user_guides_raw/lit_tag_builder_guide.pdf",
+    "!/inst/user_guides_raw/lit_tag_builder_guide.qmd",
+    "!/inst/user_guides_raw/lit_tag_viewer_guide.html",
+    "!/inst/user_guides_raw/lit_tag_viewer_guide.pdf",
+    "!/inst/user_guides_raw/lit_tag_viewer_guide.qmd",
+    "!/inst/user_guides_raw/mCDRxFisheries Literature Database Metadata.html",
+    "!/inst/user_guides_raw/mCDRxFisheries Literature Database Metadata.pdf",
+    "!/inst/user_guides_raw/mCDRxFisheries Literature Database Metadata.qmd",
+    "!/inst/user_guides_raw/mCDRxFisheries-Literature-Database-Metadata.pdf",
+    "!/inst/user_guides_raw/mcdr_pop_up.qmd",
+    "!/inst/user_guides_raw/mcdr_pop_up_files",
 ]
 validate = true
 product_type = "connect"
